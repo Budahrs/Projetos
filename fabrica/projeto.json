@@ -1,0 +1,48 @@
+{
+  "formato": "distribuicao.projeto",
+  "versaoFormato": 1,
+  "id": "prj-fabrica",
+  "nome": "Fábrica",
+  "versao": "0.1.0",
+  "tipo": "pilar",
+  "descricao": "Construção de programas, integração de módulos e gestão de projetos: projeto.json, Project DNA, dependências travadas e construção pelo exportador do Hefestus.",
+  "autoria": {
+    "autores": [
+      "Sampietro",
+      "colaboradores do Hefestus"
+    ],
+    "licenca": "Apache-2.0"
+  },
+  "dependencias": [
+    {
+      "ref": "capacidade/hefestus/catalogo@^0.1.0",
+      "relacao": "depende_de",
+      "motivo": "resolver e travar as dependências dos projetos"
+    },
+    {
+      "ref": "capacidade/hefestus/cli@^2.1.0",
+      "relacao": "reutiliza",
+      "motivo": "criar a interface e construir o programa sem um segundo exportador"
+    }
+  ],
+  "capacidades": [
+    {
+      "id": "projetos",
+      "versao": "0.1.0",
+      "descricao": "Cria projetos com projeto.json e DNA 3V; registra uso de peças (usar) e trava versões.",
+      "arquivo": "fabrica.mjs"
+    },
+    {
+      "id": "verificar-projeto",
+      "versao": "0.1.0",
+      "descricao": "Confere contrato, dependências, lock, DNA e arquivos declarados de um projeto.",
+      "arquivo": "fabrica.mjs"
+    },
+    {
+      "id": "dna",
+      "versao": "0.1.0",
+      "descricao": "Refaz a Visão Atual do DNA 3V preservando o que pessoas escreveram.",
+      "arquivo": "fabrica.mjs"
+    }
+  ]
+}

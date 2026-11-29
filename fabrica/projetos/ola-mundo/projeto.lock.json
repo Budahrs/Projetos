@@ -1,0 +1,19 @@
+{
+  "formato": "distribuicao.lock",
+  "versaoFormato": 1,
+  "projeto": "prj-ola-mundo",
+  "dependencias": [
+    {
+      "ref": "ferramenta/hefestus/criar_elemento@^0.47.2",
+      "chave": "ferramenta/hefestus/criar_elemento@0.47.2",
+      "versao": "0.47.2",
+      "hash": "sha256:2ccaf172a8fa1d2327f0103c593d6a02b34addb6dbc522b5c7c1c464733f8cf8"
+    },
+    {
+      "ref": "capacidade/hefestus/exportar-programa@^2.1.0",
+      "chave": "capacidade/hefestus/exportar-programa@2.1.0",
+      "versao": "2.1.0",
+      "hash": "sha256:7a6c0bd6bc20009c0e67b29f406fd1866adcecd8a0aa125ae883ee9e95661f2d"
+    }
+  ]
+}

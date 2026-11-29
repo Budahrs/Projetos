@@ -1,6 +1,6 @@
 # Hefestus 0.35 — menus adaptativos
 
-Atualização aplicada em `C:\Users\r.sampietro\Documents\Codex\Projetos\Hefestus\aplicacao`.
+Atualização aplicada em `C:\caminho\para\Hefestus\aplicacao`.
 O atalho da central continua abrindo `dist\hefestus.html`. Reabra essa janela para carregar a atualização. Projetos do usuário não foram regravados.
 
 ## O que entrou

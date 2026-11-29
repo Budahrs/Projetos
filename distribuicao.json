@@ -1,0 +1,12 @@
+{
+  "formato": "distribuicao",
+  "versaoFormato": 1,
+  "nome": "Projetos — distribuição Hefestus · Fábrica · Fênix",
+  "versao": "0.1.0",
+  "pilares": [
+    { "id": "hefestus", "pasta": "hefestus", "responsabilidade": "Biblioteca de ferramentas, catálogo, reutilização e testes" },
+    { "id": "fabrica", "pasta": "fabrica", "responsabilidade": "Construção de programas, integração de módulos e gestão de projetos" },
+    { "id": "fenix", "pasta": "fenix", "responsabilidade": "Organização, higiene, autoauditoria, recuperação e eliminação de redundâncias" }
+  ],
+  "projetos": ["hefestus", "fabrica", "fenix", "fabrica/projetos/*"]
+}

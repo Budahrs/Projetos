@@ -1,0 +1,29 @@
+{
+  "formato": "fenix.config",
+  "ignorar": [],
+  "duplicatasIntencionais": [
+    [
+      "LICENSE",
+      "hefestus/LICENSE",
+      "hefestus/licencas/Blockly-Apache-2.0.txt",
+      "hefestus/ferramentas/vendor/pdf/LICENSE-pdfjs.txt",
+      "hefestus/src-tauri/craft/LICENSE-APACHE"
+    ],
+    [
+      "NOTICE",
+      "hefestus/NOTICE"
+    ],
+    [
+      "hefestus/src-tauri/icons/*"
+    ]
+  ],
+  "obsoletosAceitos": [],
+  "portabilidadeAceita": [
+    "hefestus/js/nucleo/bancoFerramentasDados.js",
+    "hefestus/banco/",
+    "fenix/fenix.mjs",
+    "fenix/testes/",
+    "hefestus/COMECE_AQUI.md",
+    "fenix/README.md"
+  ]
+}

@@ -30,3 +30,21 @@ jobs:
           pecas=(banco-comunidade/*.peca.json)
           if [ ${#pecas[@]} -eq 0 ]; then echo "Nenhuma peça em banco-comunidade/."; exit 0; fi
           node ferramentas/banco-peca.mjs validar "${pecas[@]}"
+
+  distribuicao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: hefestus/package-lock.json
+      - run: npm ci
+        working-directory: hefestus
+      - name: Testes da distribuição (catálogo, Fábrica, Fênix)
+        run: npm test
+      - name: Catálogo atualizado
+        run: npm run catalogo -- gerar --verificar
+      - name: Fênix (erros reprovam; avisos não)
+        run: npm run fenix -- auditar --estrito

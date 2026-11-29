@@ -1,0 +1,19 @@
+{
+  "formato": "distribuicao.lock",
+  "versaoFormato": 1,
+  "projeto": "prj-fabrica",
+  "dependencias": [
+    {
+      "ref": "capacidade/hefestus/catalogo@^0.1.0",
+      "chave": "capacidade/hefestus/catalogo@0.1.0",
+      "versao": "0.1.0",
+      "hash": "sha256:64706a53ed9f8fe3e0e32ae065aca49edd82a9ae4eb611ab5dd14bfc5655181f"
+    },
+    {
+      "ref": "capacidade/hefestus/cli@^2.1.0",
+      "chave": "capacidade/hefestus/cli@2.1.0",
+      "versao": "2.1.0",
+      "hash": "sha256:55f29da110a6e98fcca8522af8f48fe3564c6d4e4eb148706e3dfb9967d05172"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "formato": "distribuicao.projeto",
+  "versaoFormato": 1,
+  "id": "prj-ola-mundo",
+  "nome": "Olá, mundo",
+  "versao": "0.1.0",
+  "tipo": "programa",
+  "descricao": "Exemplo mínimo do fluxo da distribuição: uma janela com um botão, montada com peças do catálogo e exportada pelo Hefestus.",
+  "autoria": {
+    "autores": [
+      "colaboradores do Hefestus"
+    ],
+    "licenca": "Apache-2.0"
+  },
+  "dependencias": [
+    {
+      "ref": "ferramenta/hefestus/criar_elemento@^0.47.2",
+      "relacao": "reutiliza",
+      "motivo": "montar a interface com a ferramenta validada do núcleo"
+    },
+    {
+      "ref": "capacidade/hefestus/exportar-programa@^2.1.0",
+      "relacao": "depende_de",
+      "motivo": "gerar o programa de mesa sem um exportador próprio"
+    }
+  ],
+  "capacidades": [],
+  "interface": "interface.hefestus"
+}

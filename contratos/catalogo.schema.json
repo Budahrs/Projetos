@@ -1,0 +1,35 @@
+{
+  "$comment": "Catálogo central (gerado pelo Hefestus: npm run catalogo -- gerar).",
+  "type": "object",
+  "required": ["formato", "versaoFormato", "fontes", "pecas"],
+  "additionalProperties": false,
+  "properties": {
+    "formato": { "const": "distribuicao.catalogo" },
+    "versaoFormato": { "const": 1 },
+    "fontes": { "type": "array", "items": { "type": "string" } },
+    "pecas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["chave", "tipo", "programa", "id", "versao", "hash", "fonte", "consumidores"],
+        "additionalProperties": false,
+        "properties": {
+          "chave": { "type": "string" },
+          "tipo": { "enum": ["ferramenta", "artefato", "modelo", "compartilhado", "capacidade"] },
+          "programa": { "type": "string" },
+          "id": { "type": "string" },
+          "versao": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+          "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "fonte": { "enum": ["banco-oficial", "banco-comunidade", "projeto"] },
+          "descricao": { "type": "string" },
+          "runtime": { "type": "string" },
+          "entradas": { "type": "array", "items": { "type": "string" } },
+          "autoria": { "type": "string" },
+          "licenca": { "type": "string" },
+          "arquivo": { "type": "string" },
+          "consumidores": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

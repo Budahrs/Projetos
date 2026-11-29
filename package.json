@@ -1,0 +1,17 @@
+{
+  "name": "projetos-distribuicao",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Distribuição Hefestus · Fábrica · Fênix",
+  "scripts": {
+    "catalogo": "node hefestus/ferramentas/catalogo.mjs",
+    "fabrica": "node fabrica/fabrica.mjs",
+    "fenix": "node fenix/fenix.mjs",
+    "test": "node --test \"fabrica/testes/*.test.mjs\" \"fenix/testes/*.test.mjs\" \"hefestus/testes/catalogo.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
