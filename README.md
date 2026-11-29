@@ -10,27 +10,37 @@ Uma distribuição independente para **construir programas reaproveitando o que 
 
 Como as partes se encaixam: [ARQUITETURA.md](ARQUITETURA.md). Para IAs e para quem chega agora: [AGENTS.md](AGENTS.md).
 
-## Em cinco comandos
-
-```bash
-npm run fenix -- auditar
-```
-
-```bash
-npm run catalogo -- buscar "exportar programa"
-```
+## O fluxo
 
 ```bash
 npm run fabrica -- novo meu-app --nome "Meu App" --autor "Seu Nome" --descricao "Para que serve" --interface
 ```
 
+O `novo` já mostra o que existe de parecido no catálogo (**Hefestus Primeiro**). Reaproveite:
+
 ```bash
-npm run fabrica -- usar meu-app "capacidade/hefestus/exportar-programa@^2.1.0" --motivo "gerar o programa de mesa"
+npm run fabrica -- usar meu-app "<ref sugerida>" --motivo "por que serve"
 ```
+
+Monte a interface com um lote de passos (ou no editor) e veja o que ficou sem ligação:
+
+```bash
+npm run fabrica -- montar meu-app passos.json
+```
+
+Deixe tudo em dia e confira como o CI confere:
+
+```bash
+npm run sincronizar && npm run verificar
+```
+
+Gere o programa:
 
 ```bash
 npm run fabrica -- construir meu-app
 ```
+
+Perdido? `npm run fabrica -- status meu-app` diz o próximo passo.
 
 O editor visual e os testes do Hefestus precisam de `cd hefestus && npm ci && npm run build` (ver o guia). Os comandos da distribuição não precisam de instalação.
 

@@ -13,7 +13,7 @@ _Gerada por `npm run fabrica -- dna`. Não edite este bloco: ele é refeito a ca
 
 - **Id:** `prj-ola-mundo` · **versão** 0.1.0 · **tipo** programa
 - **Autoria:** colaboradores do Hefestus · licença Apache-2.0
-- **Arquivos versionados:** 4 (421 KB) · **arquivos de teste:** 0
+- **Arquivos versionados:** 3 (420 KB) · **arquivos de teste:** 0
 - **Reutilização:** 2 peça(s) do catálogo usada(s) · 0 capacidade(s) oferecida(s)
 - **Verificação:** 0 erro(s), 0 aviso(s)
 

@@ -6,10 +6,12 @@
   "license": "Apache-2.0",
   "description": "Distribuição Hefestus · Fábrica · Fênix",
   "scripts": {
+    "sincronizar": "node distribuicao.mjs sincronizar",
+    "verificar": "node distribuicao.mjs verificar",
     "catalogo": "node hefestus/ferramentas/catalogo.mjs",
     "fabrica": "node fabrica/fabrica.mjs",
     "fenix": "node fenix/fenix.mjs",
-    "test": "node --test \"fabrica/testes/*.test.mjs\" \"fenix/testes/*.test.mjs\" \"hefestus/testes/catalogo.test.mjs\""
+    "test": "node --test \"fabrica/testes/*.test.mjs\" \"fenix/testes/*.test.mjs\" \"hefestus/testes/catalogo.test.mjs\" \"testes/*.test.mjs\""
   },
   "engines": {
     "node": ">=22"

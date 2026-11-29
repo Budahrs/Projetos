@@ -13,7 +13,7 @@ _Gerada por `npm run fabrica -- dna`. Não edite este bloco: ele é refeito a ca
 
 - **Id:** `prj-fenix` · **versão** 0.1.0 · **tipo** pilar
 - **Autoria:** Sampietro, colaboradores do Hefestus · licença Apache-2.0
-- **Arquivos versionados:** 7 (26 KB) · **arquivos de teste:** 1
+- **Arquivos versionados:** 6 (24 KB) · **arquivos de teste:** 1
 - **Reutilização:** 3 peça(s) do catálogo usada(s) · 2 capacidade(s) oferecida(s)
 - **Verificação:** 0 erro(s), 0 aviso(s)
 

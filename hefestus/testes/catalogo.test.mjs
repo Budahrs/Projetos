@@ -48,3 +48,9 @@ test("quem depende de uma peça aparece como consumidor", async () => {
   const cat = await gerarCatalogo(d.raiz);
   assert.deepEqual(cat.pecas.find(p => p.id === "somar").consumidores, ["prj-app"]);
 });
+
+test("buscar: palavra rara pesa mais que palavra comum (juntar > pdf)", () => {
+  const peca = (id, descricao) => ({ chave: `ferramenta/pdf-studio/${id}@1.0.0`, tipo: "ferramenta", programa: "pdf-studio", id, versao: "1.0.0", descricao, entradas: [], consumidores: [] });
+  const cat = { pecas: [peca("insertpdf", "Inserir outro PDF"), peca("pdfa", "PDF/A"), peca("merge", "Juntar PDFs"), peca("split", "Dividir por página"), peca("compress", "Comprimir PDF")] };
+  assert.deepEqual(buscar(cat, "juntar pdf dividir").slice(0, 2).map(r => r.chave), ["ferramenta/pdf-studio/merge@1.0.0", "ferramenta/pdf-studio/split@1.0.0"]);
+});

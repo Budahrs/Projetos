@@ -13,7 +13,7 @@ _Gerada por `npm run fabrica -- dna`. Não edite este bloco: ele é refeito a ca
 
 - **Id:** `prj-hefestus` · **versão** 2.1.0 · **tipo** pilar
 - **Autoria:** Sampietro, colaboradores do Hefestus · licença Apache-2.0 · origem rsampietro-code/programas
-- **Arquivos versionados:** 539 (35510 KB) · **arquivos de teste:** 65
+- **Arquivos versionados:** 538 (35510 KB) · **arquivos de teste:** 65
 - **Reutilização:** 0 peça(s) do catálogo usada(s) · 7 capacidade(s) oferecida(s)
 - **Verificação:** 0 erro(s), 0 aviso(s)
 

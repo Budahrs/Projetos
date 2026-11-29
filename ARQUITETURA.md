@@ -13,13 +13,15 @@ O editor visual e o exportador de programas continuam em `hefestus/` (onde já f
 ## Fluxo
 
 ```
-pedido ──► Fábrica: novo projeto (projeto.json + DNA.md)
+pedido ──► Fábrica: novo projeto (projeto.json + DNA.md) — já sugere peças parecidas do catálogo
               │
-              ├─► Hefestus Primeiro: catalogo buscar "…"  ──►  fabrica usar <projeto> <ref>
+              ├─► Hefestus Primeiro: fabrica sugerir / catalogo buscar ──► fabrica usar <projeto> <ref>
               │        (reutiliza o que existe; só cria o que falta)
-              ├─► fabrica travar   → projeto.lock.json (versão + hash de cada dependência)
-              ├─► fabrica construir → interface .hefestus → programa (exportador do Hefestus)
-              ├─► fabrica dna       → atualiza só a Visão Atual do DNA
+              ├─► fabrica montar    → lote na interface .hefestus + comandos pendentes
+              ├─► npm run sincronizar → catálogo → locks (versão + hash) → Visão Atual dos DNAs
+              ├─► npm run verificar   → o que o CI confere (sem gravar nada)
+              ├─► fabrica construir → programa (exportador do Hefestus)
+              ├─► fabrica status    → onde está e qual o próximo passo
               │
               ▼
           capacidades novas declaradas no projeto.json ──► catalogo gerar ──► próximo projeto reutiliza

@@ -7,7 +7,7 @@
       "ref": "capacidade/hefestus/catalogo@^0.1.0",
       "chave": "capacidade/hefestus/catalogo@0.1.0",
       "versao": "0.1.0",
-      "hash": "sha256:64706a53ed9f8fe3e0e32ae065aca49edd82a9ae4eb611ab5dd14bfc5655181f"
+      "hash": "sha256:53971a74755baa1d088a9cd3e1fb62bea3ae079ad2e75bfc3bef5a5bf107a0dc"
     },
     {
       "ref": "capacidade/hefestus/banco-peca@^0.1.0",
@@ -19,7 +19,7 @@
       "ref": "capacidade/fabrica/verificar-projeto@^0.1.0",
       "chave": "capacidade/fabrica/verificar-projeto@0.1.0",
       "versao": "0.1.0",
-      "hash": "sha256:f269b3d8820ed8cd0437e6e193fcadb37c1133689bce79cb752dcba87b57aa9d"
+      "hash": "sha256:108d26d0265d0dce8243ae78ed579a37a0951e39fb2298e216d85704c757f8f6"
     }
   ]
 }

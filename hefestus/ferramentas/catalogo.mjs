@@ -93,12 +93,17 @@ export function buscar(catalogo, texto, { n = 10 } = {}) {
     const k = `${p.tipo}/${p.programa}/${p.id}`;
     if (!novas.has(k) || compararVersoes(p.versao, novas.get(k).versao) > 0) novas.set(k, p);
   }
+  // Palavra rara pesa mais (como "juntar"); palavra que aparece em quase tudo pesa menos (como "pdf").
+  const docs = [...novas.values()].map(p => ({ p, idTokens: normal(p.id).split(/[_.-]+/), id: normal(p.id), desc: normal(p.descricao), prog: normal(p.programa), ent: normal(p.entradas.join(" ")) }));
+  const peso = Object.fromEntries(termos.map(t => {
+    const df = docs.filter(d => d.id.includes(t) || d.desc.includes(t) || d.prog.includes(t) || d.ent.includes(t)).length;
+    return [t, df ? 1 + Math.log(docs.length / df) : 0];
+  }));
   const resultado = [];
-  for (const p of novas.values()) {
-    const id = normal(p.id).replace(/[_.-]/g, " "), desc = normal(p.descricao), prog = normal(p.programa), ent = normal(p.entradas.join(" "));
+  for (const { p, idTokens, id, desc, prog, ent } of docs) {
     let pontos = 0;
-    for (const t of termos) pontos += (id.includes(t) ? 3 : 0) + (desc.includes(t) ? 1 : 0) + (prog.includes(t) ? 1 : 0) + (ent.includes(t) ? 1 : 0);
-    if (pontos) resultado.push({ pontos, ref: `${p.tipo}/${p.programa}/${p.id}@^${p.versao}`, chave: p.chave, fonte: p.fonte, descricao: p.descricao.slice(0, 160), consumidores: p.consumidores.length });
+    for (const t of termos) pontos += peso[t] * ((idTokens.includes(t) ? 3 : id.includes(t) ? 1 : 0) + (desc.includes(t) ? 1 : 0) + (prog.includes(t) ? 1 : 0) + (ent.includes(t) ? 1 : 0));
+    if (pontos) resultado.push({ pontos: Math.round(pontos * 100) / 100, ref: `${p.tipo}/${p.programa}/${p.id}@^${p.versao}`, chave: p.chave, fonte: p.fonte, descricao: p.descricao.slice(0, 160), consumidores: p.consumidores.length });
   }
   return resultado.sort((a, b) => b.pontos - a.pontos || a.chave.localeCompare(b.chave)).slice(0, n);
 }
@@ -109,17 +114,24 @@ export async function catalogo(raiz = RAIZ) {
   return existsSync(arq) ? lerJSON(arq) : gerarCatalogo(raiz);
 }
 
+/** Gera e grava catalogo/catalogo.json (só se mudou). Com {simular: true}, só compara. */
+export async function gravarCatalogo(raiz = RAIZ, { simular = false } = {}) {
+  const novo = await gerarCatalogo(raiz);
+  const arq = join(raiz, ARQUIVO_CATALOGO);
+  const mudou = !existsSync(arq) || readFileSync(arq, "utf8") !== JSON.stringify(novo, null, 2) + "\n";
+  if (mudou && !simular) { mkdirSync(dirname(arq), { recursive: true }); gravarJSON(arq, novo); }
+  return { catalogo: novo, mudou };
+}
+
 async function principal([comando, ...args]) {
   if (comando === "gerar") {
-    const novo = await gerarCatalogo();
-    const arq = join(RAIZ, ARQUIVO_CATALOGO);
-    const igual = existsSync(arq) && readFileSync(arq, "utf8") === JSON.stringify(novo, null, 2) + "\n";
-    if (args.includes("--verificar")) {
-      console.log(igual ? "catálogo atualizado" : "catálogo desatualizado: rode npm run catalogo -- gerar e envie o arquivo");
+    const verificar = args.includes("--verificar");
+    const { catalogo: novo, mudou } = await gravarCatalogo(RAIZ, { simular: verificar });
+    const igual = !mudou;
+    if (verificar) {
+      console.log(igual ? "catálogo atualizado" : "catálogo desatualizado: rode npm run sincronizar e envie o arquivo");
       return igual ? 0 : 1;
     }
-    mkdirSync(dirname(arq), { recursive: true });
-    gravarJSON(arq, novo);
     const porFonte = {};
     for (const p of novo.pecas) porFonte[p.fonte] = (porFonte[p.fonte] ?? 0) + 1;
     console.log(JSON.stringify({ ok: true, arquivo: ARQUIVO_CATALOGO, pecas: novo.pecas.length, porFonte, mudou: !igual }, null, 2));

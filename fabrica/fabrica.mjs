@@ -7,14 +7,19 @@
 //   verificar [projeto]     contrato, dependências, lock, DNA, arquivos declarados
 //   dna [projeto]           refaz só a Visão Atual do DNA.md (o resto é escrito por pessoas)
 //   construir <projeto>     exporta a interface .hefestus como programa (exportador do Hefestus)
+//   sugerir <projeto> [texto]   Hefestus Primeiro automático: peças do catálogo que parecem servir
+//   montar <projeto> <passos.json>  aplica um lote na interface e mostra o que ficou pendente
+//   status <projeto>        onde o projeto está e qual o próximo passo
 //
 // <projeto> aceita o id (prj-x), o slug (x) ou a pasta. Sem projeto: todos.
+// Para sincronizar tudo de uma vez (catálogo, locks, DNAs) use npm run sincronizar (distribuicao.mjs).
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { RAIZ, lerJSON, gravarJSON, exigir, validar, projetos, rel } from "../contratos/contratos.mjs";
-import { catalogo as lerCatalogo, resolver } from "../hefestus/ferramentas/catalogo.mjs";
+import { catalogo as lerCatalogo, resolver, buscar } from "../hefestus/ferramentas/catalogo.mjs";
+import { lerRef } from "../hefestus/js/nucleo/armazem.js";
 
 const CLI_HEFESTUS = "hefestus/ferramentas/hefestus-cli.mjs";
 export const INI = "<!-- dna-atual:inicio -->", FIM = "<!-- dna-atual:fim -->";
@@ -96,7 +101,8 @@ export function travar(raiz, p, catalogo) {
     return { ref: d.ref, chave: peca.chave, versao: peca.versao, hash: peca.hash };
   });
   const lock = exigir("lock", { formato: "distribuicao.lock", versaoFormato: 1, projeto: p.projeto.id, dependencias }, `${p.rel}/projeto.lock.json`);
-  gravarJSON(join(p.pasta, "projeto.lock.json"), lock);
+  const arq = join(p.pasta, "projeto.lock.json");
+  if (!existsSync(arq) || readFileSync(arq, "utf8") !== JSON.stringify(lock, null, 2) + "\n") gravarJSON(arq, lock); // só grava se mudou
   return lock;
 }
 
@@ -134,7 +140,8 @@ export function verificarProjeto(raiz, p, catalogo) {
 
 /** Texto da Visão Atual. Sem data: o mesmo estado gera o mesmo texto. */
 export function visaoAtual(raiz, p, catalogo) {
-  const arqs = arquivosDe(raiz, p.pasta);
+  // O próprio DNA.md fica fora da contagem: senão reescrevê-lo mudaria o número e o texto nunca se estabilizaria.
+  const arqs = arquivosDe(raiz, p.pasta).filter(f => f !== `${p.rel}/DNA.md`);
   const bytes = arqs.reduce((s, f) => s + statSync(join(raiz, f)).size, 0);
   const testes = arqs.filter(f => /(\.test\.(mjs|js|ts|cjs)|(^|\/)test_[^/]+\.py)$/.test(f)).length;
   const { erros, avisos } = verificarProjeto(raiz, p, catalogo);
@@ -183,6 +190,62 @@ export function construir(raiz, chave) {
   return JSON.parse(saida);
 }
 
+/**
+ * Hefestus Primeiro, automático: busca no catálogo pelo texto (ou pelo nome e descrição do projeto)
+ * e tira o que o projeto já usa ou ele mesmo oferece.
+ */
+export function sugerir(raiz, chave, catalogo, texto) {
+  const p = acharProjeto(raiz, chave);
+  const slug = p.projeto.id.replace(/^prj-/, "");
+  const usadas = new Set(p.projeto.dependencias.map(d => { const r = lerRef(d.ref); return `${r.tipo}/${r.programa}/${r.id}`; }));
+  return buscar(catalogo, texto || `${p.projeto.nome} ${p.projeto.descricao}`, { n: 30 })
+    .filter(s => { const r = lerRef(s.ref); return !usadas.has(`${r.tipo}/${r.programa}/${r.id}`) && r.programa !== slug; })
+    .slice(0, 8);
+}
+
+const cliHefestus = (raiz, args) => JSON.parse(execFileSync(process.execPath, [join(raiz, CLI_HEFESTUS), ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }));
+
+/** Ligações da interface: quantos comandos fazem algo e quais ainda estão pendentes. */
+export function ligacoes(raiz, p) {
+  if (!p.projeto.interface) return null;
+  const r = cliHefestus(raiz, ["ligacoes", join(p.pasta, p.projeto.interface)]);
+  return { total: r.total, ligados: r.ligados, pendentes: (r.pendentes ?? []).map(x => x.rotulo ?? x.sinal) };
+}
+
+/** Aplica um lote (lista de {ferramenta, args}) na interface do projeto. Tudo ou nada, como no Hefestus. */
+export function montar(raiz, chave, passos) {
+  const p = acharProjeto(raiz, chave);
+  if (!p.projeto.interface) throw new Error(`${p.projeto.id} não tem interface; crie com fabrica novo --interface ou declare "interface" no projeto.json`);
+  if (!existsSync(passos)) throw new Error(`arquivo de passos não encontrado: ${passos}`);
+  let r;
+  try { r = cliHefestus(raiz, ["lote", join(p.pasta, p.projeto.interface), resolve(passos)]); }
+  catch (e) { const saida = String(e.stdout ?? ""); throw new Error(`o lote falhou e nada foi gravado${saida ? `: ${saida.slice(0, 400)}` : ""}`); }
+  return { projeto: p.projeto.id, passos: r.resultados?.length ?? 0, ok: r.ok, ligacoes: ligacoes(raiz, p) };
+}
+
+/** Onde o projeto está e o que fazer agora, na ordem do fluxo. */
+export function status(raiz, chave, catalogo) {
+  const p = acharProjeto(raiz, chave);
+  const v = verificarProjeto(raiz, p, catalogo);
+  const lig = v.erros.length ? null : ligacoes(raiz, p);
+  const sugestoes = sugerir(raiz, chave, catalogo);
+  const slug = p.projeto.id.replace(/^prj-/, "");
+  const desatualizado = v.avisos.some(a => a.includes("rode fabrica travar")) || v.erros.some(e => e.includes("fora do lock") || e.includes("falta projeto.lock"));
+  const proximo =
+    v.erros.some(e => !e.includes("fora do lock") && !e.includes("falta projeto.lock")) ? `corrija os erros (${v.erros.length})` :
+    desatualizado ? "npm run sincronizar" :
+    !p.projeto.dependencias.length && !p.projeto.capacidades.length && sugestoes.length ? `veja o que reaproveitar: npm run fabrica -- sugerir ${slug}` :
+    lig?.pendentes.length ? `ligue os comandos pendentes (${lig.pendentes.join(", ")}): ligacoes/<programa>.json ou um motor` :
+    p.projeto.interface ? `npm run fabrica -- construir ${slug}` :
+    p.projeto.capacidades.length ? "em dia: nada pendente" :
+    "declare o que o projeto oferece em capacidades e rode npm run sincronizar";
+  return {
+    projeto: p.projeto.id, nome: p.projeto.nome, versao: p.projeto.versao, pasta: p.rel,
+    usa: p.projeto.dependencias.map(d => d.ref), oferece: p.projeto.capacidades.map(c => `capacidade/${slug}/${c.id}@${c.versao}`),
+    ligacoes: lig, erros: v.erros, avisos: v.avisos, sugestoes: sugestoes.slice(0, 3).map(s => s.ref), proximo,
+  };
+}
+
 // ---------------------------------------------------------------- linha de comando
 function opcoes(args) {
   const o = { _: [] };
@@ -203,7 +266,21 @@ async function principal([comando, ...args]) {
       return 0;
     case "novo": {
       const r = novoProjeto(raiz, o._[0], o);
-      mostrar({ ok: true, ...r, proximo: ["npm run catalogo -- buscar \"<o que precisa>\"", `npm run fabrica -- usar ${o._[0]} <ref> --motivo "…"`, "npm run catalogo -- gerar", "npm run fabrica -- dna"] });
+      const sugestoes = sugerir(raiz, o._[0], await lerCatalogo(raiz), typeof o.precisa === "string" ? o.precisa : undefined);
+      mostrar({ ok: true, pasta: r.pasta, id: r.projeto.id,
+        hefestusPrimeiro: sugestoes.length ? { mensagem: "Já existe algo parecido no catálogo. Reaproveite antes de criar:", sugestoes } : { mensagem: "Nada parecido no catálogo: o que criar, declare como capacidade." },
+        proximo: [`npm run fabrica -- usar ${o._[0]} <ref> --motivo "…"`, ...(r.projeto.interface ? [`npm run fabrica -- montar ${o._[0]} passos.json`] : []), "npm run sincronizar", `npm run fabrica -- status ${o._[0]}`] });
+      return 0;
+    }
+    case "sugerir":
+      mostrar({ ok: true, sugestoes: sugerir(raiz, o._[0], await lerCatalogo(raiz), o._.slice(1).join(" ")), dica: `npm run fabrica -- usar ${o._[0]} <ref> --motivo "…"` });
+      return 0;
+    case "montar":
+      mostrar(montar(raiz, o._[0], o._[1]));
+      return 0;
+    case "status": {
+      const cat = await lerCatalogo(raiz);
+      mostrar(o._[0] ? status(raiz, o._[0], cat) : projetos(raiz).map(p => { const s = status(raiz, p.projeto.id, cat); return { projeto: s.projeto, erros: s.erros.length, avisos: s.avisos.length, proximo: s.proximo }; }));
       return 0;
     }
     case "usar":
@@ -229,7 +306,7 @@ async function principal([comando, ...args]) {
       mostrar(construir(raiz, o._[0]));
       return 0;
     default:
-      console.log("Comandos: listar | novo <slug> --nome --autor --descricao [--tipo] [--licenca] [--interface] | usar <projeto> <ref> --motivo M | travar [projeto] | verificar [projeto] | dna [projeto] | construir <projeto>");
+      console.log("Comandos: listar | status [projeto] | novo <slug> --nome --autor --descricao [--precisa T] [--tipo] [--licenca] [--interface] | sugerir <projeto> [texto] | usar <projeto> <ref> --motivo M | montar <projeto> <passos.json> | travar [projeto] | verificar [projeto] | dna [projeto] | construir <projeto>");
       return comando ? 1 : 0;
   }
 }

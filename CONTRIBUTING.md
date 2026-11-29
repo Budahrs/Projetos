@@ -27,7 +27,7 @@ Todos os testes devem passar. Um teste é pulado nesta cópia, de propósito: el
 ## 3. Faça a mudança
 
 - **Hefestus Primeiro:** antes de criar, procure no catálogo (`npm run catalogo -- buscar "…"`) e reaproveite com `npm run fabrica -- usar`. Veja o [AGENTS.md](AGENTS.md) e a [ARQUITETURA.md](ARQUITETURA.md).
-- Mudou capacidades, peças ou dependências? Rode `npm run catalogo -- gerar`, `npm run fabrica -- travar` e `npm run fabrica -- dna`, e confira com `npm run fenix -- auditar --estrito`.
+- Antes do commit: `npm run sincronizar` (catálogo, locks e DNAs) e `npm run verificar` (o mesmo que o CI).
 - Não apague arquivos: `npm run fenix -- arquivar <caminho> --motivo "…"`.
 - Uma branch por assunto e um PR por assunto.
 - Português do Brasil em textos de interface e documentação. Código e comentários podem estar em português ou inglês.

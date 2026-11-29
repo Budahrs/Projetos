@@ -44,7 +44,5 @@ jobs:
         working-directory: hefestus
       - name: Testes da distribuição (catálogo, Fábrica, Fênix)
         run: npm test
-      - name: Catálogo atualizado
-        run: npm run catalogo -- gerar --verificar
-      - name: Fênix (erros reprovam; avisos não)
-        run: npm run fenix -- auditar --estrito
+      - name: Verificar (catálogo em dia, projetos e Fênix sem erro; avisos não reprovam)
+        run: npm run verificar
