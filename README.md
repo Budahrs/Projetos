@@ -2,6 +2,12 @@
 
 > **Primeira vez?** Siga o [COMECE_AQUI.md](COMECE_AQUI.md): passo a passo para qualquer pessoa, da instalação ao primeiro programa.
 
+**[▶ Experimente o editor no navegador](https://budahrs.github.io/Projetos/)**, sem instalar nada (os projetos ficam salvos só no seu navegador).
+
+![Designer: desenhe a interface com formas, textos e componentes prontos](docs/imagens/editor-designer.png)
+
+![Código: ligue os objetos da tela a eventos e efeitos com blocos visuais](docs/imagens/editor-codigo.png)
+
 Uma distribuição independente para **construir programas reaproveitando o que já existe**. Roda só com o que está aqui, com Node.js 22+ e sem serviços externos.
 
 | Pilar | Faz | Comece por |
