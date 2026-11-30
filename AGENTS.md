@@ -1,6 +1,6 @@
 # Agente de entrada — leia primeiro
 
-Vale para qualquer IA (Claude, Codex, Gemini e outras) e para pessoas. Este repositório é uma **distribuição independente** com três pilares: **Hefestus** (biblioteca e catálogo), **Fábrica** (construção e gestão de projetos) e **Fênix** (higiene, auditoria e recuperação). Arquitetura: [ARQUITETURA.md](ARQUITETURA.md).
+Vale para qualquer IA (Claude, Codex, Gemini e outras) e para pessoas (quem chega agora: [COMECE_AQUI.md](COMECE_AQUI.md)). Este repositório é uma **distribuição independente** com três pilares: **Hefestus** (biblioteca e catálogo), **Fábrica** (construção e gestão de projetos) e **Fênix** (higiene, auditoria e recuperação). Arquitetura: [ARQUITETURA.md](ARQUITETURA.md).
 
 ## Antes de qualquer tarefa
 

@@ -1,5 +1,7 @@
 # Projetos — distribuição Hefestus · Fábrica · Fênix
 
+> **Primeira vez?** Siga o [COMECE_AQUI.md](COMECE_AQUI.md): passo a passo para qualquer pessoa, da instalação ao primeiro programa.
+
 Uma distribuição independente para **construir programas reaproveitando o que já existe**. Roda só com o que está aqui, com Node.js 22+ e sem serviços externos.
 
 | Pilar | Faz | Comece por |
