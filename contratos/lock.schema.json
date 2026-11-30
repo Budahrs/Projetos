@@ -1,0 +1,25 @@
+{
+  "$comment": "Dependências resolvidas de um projeto (gerado por fabrica travar).",
+  "type": "object",
+  "required": ["formato", "versaoFormato", "projeto", "dependencias"],
+  "additionalProperties": false,
+  "properties": {
+    "formato": { "const": "distribuicao.lock" },
+    "versaoFormato": { "const": 1 },
+    "projeto": { "type": "string", "pattern": "^prj-" },
+    "dependencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "chave", "versao", "hash"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": { "type": "string" },
+          "chave": { "type": "string" },
+          "versao": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+          "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+        }
+      }
+    }
+  }
+}

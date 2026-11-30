@@ -1,0 +1,13 @@
+{
+  "$comment": "Configuração da Fênix (fenix/fenix.config.json).",
+  "type": "object",
+  "required": ["formato", "ignorar", "duplicatasIntencionais"],
+  "additionalProperties": false,
+  "properties": {
+    "formato": { "const": "fenix.config" },
+    "ignorar": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "duplicatasIntencionais": { "type": "array", "items": { "type": "array", "minItems": 1, "items": { "type": "string" } } },
+    "obsoletosAceitos": { "type": "array", "items": { "type": "string" } },
+    "portabilidadeAceita": { "type": "array", "items": { "type": "string" } }
+  }
+}

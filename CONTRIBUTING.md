@@ -26,6 +26,9 @@ Todos os testes devem passar. Um teste é pulado nesta cópia, de propósito: el
 
 ## 3. Faça a mudança
 
+- **Hefestus Primeiro:** antes de criar, procure no catálogo (`npm run catalogo -- buscar "…"`) e reaproveite com `npm run fabrica -- usar`. Veja o [AGENTS.md](AGENTS.md) e a [ARQUITETURA.md](ARQUITETURA.md).
+- Antes do commit: `npm run sincronizar` (catálogo, locks e DNAs) e `npm run verificar` (o mesmo que o CI).
+- Não apague arquivos: `npm run fenix -- arquivar <caminho> --motivo "…"`.
 - Uma branch por assunto e um PR por assunto.
 - Português do Brasil em textos de interface e documentação. Código e comentários podem estar em português ou inglês.
 - Use as ferramentas do Hefestus (CLI/MCP) para gerar projetos `.hefestus`. Não edite o JSON à mão (ver [`hefestus/AGENTS.md`](hefestus/AGENTS.md)).
@@ -55,7 +58,11 @@ Preencha o modelo. O CI roda o build e todos os testes. Um mantenedor revisa, po
 
 ## Contribuir peças para o banco de ferramentas
 
-O banco (`hefestus/banco/`) é o acervo reutilizável do Hefestus: cada programa feito com ele pode deixar peças para os próximos. O envio de peças por formulário está planejado. Até lá, abra um PR com a peça, o contrato (JSON Schema de entrada) e testes. **Nunca envie projetos com dados reais de clientes, senhas ou código que você não pode licenciar.**
+O banco é o acervo reutilizável do Hefestus: cada programa feito com ele pode deixar peças para os próximos.
+Exporte só a peça (com `npm run banco:peca -- exportar …`), confira com `validar` e abra um PR com o arquivo em
+`hefestus/banco-comunidade/`. O passo a passo e o que o validador recusa estão em
+[`hefestus/banco-comunidade/README.md`](hefestus/banco-comunidade/README.md).
+**Nunca envie** projetos inteiros, dados de clientes, senhas ou código que você não pode licenciar.
 
 ---
 

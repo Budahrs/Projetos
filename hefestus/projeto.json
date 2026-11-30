@@ -1,0 +1,67 @@
+{
+  "formato": "distribuicao.projeto",
+  "versaoFormato": 1,
+  "id": "prj-hefestus",
+  "nome": "Hefestus",
+  "versao": "2.1.0",
+  "tipo": "pilar",
+  "descricao": "Biblioteca de ferramentas, catálogo, reutilização e testes; inclui o editor visual (Designer + Visual Script), a CLI, o servidor MCP e o exportador de programas.",
+  "manifesto": "project.manifest.json",
+  "autoria": {
+    "autores": [
+      "Sampietro",
+      "colaboradores do Hefestus"
+    ],
+    "licenca": "Apache-2.0",
+    "origem": {
+      "repositorio": "rsampietro-code/programas",
+      "commit": "c93a556",
+      "descricao": "Cópia pública extraída em 27/11/2026; histórico anterior no repositório de origem."
+    }
+  },
+  "dependencias": [],
+  "capacidades": [
+    {
+      "id": "armazem",
+      "versao": "2.1.0",
+      "descricao": "Guarda peças com versão, hash, deduplicação, consumidores, exportação e importação.",
+      "arquivo": "js/nucleo/armazem.js"
+    },
+    {
+      "id": "versoes",
+      "versao": "2.1.0",
+      "descricao": "Versões semânticas e faixas (^, ~, >=) para resolver dependências.",
+      "arquivo": "js/nucleo/versoes.js"
+    },
+    {
+      "id": "cli",
+      "versao": "2.1.0",
+      "descricao": "Cria e edita projetos .hefestus pelo terminal (novo, lote, resumo, html, ligacoes, exportar-programa).",
+      "arquivo": "ferramentas/hefestus-cli.mjs"
+    },
+    {
+      "id": "mcp",
+      "versao": "2.1.0",
+      "descricao": "Servidor MCP para IAs montarem programas com as mesmas ferramentas da CLI.",
+      "arquivo": "ferramentas/hefestus-mcp.mjs"
+    },
+    {
+      "id": "exportar-programa",
+      "versao": "2.1.0",
+      "descricao": "Exporta um projeto .hefestus como programa de mesa (Tauri) com ligações dos comandos.",
+      "arquivo": "ferramentas/exportarPrograma.mjs"
+    },
+    {
+      "id": "catalogo",
+      "versao": "0.1.0",
+      "descricao": "Catálogo central: gerar, buscar (Hefestus Primeiro) e resolver referências com faixa de versão.",
+      "arquivo": "ferramentas/catalogo.mjs"
+    },
+    {
+      "id": "banco-peca",
+      "versao": "0.1.0",
+      "descricao": "Exporta uma peça com dependências e valida contribuições (integridade, licença, segurança).",
+      "arquivo": "ferramentas/banco-peca.mjs"
+    }
+  ]
+}

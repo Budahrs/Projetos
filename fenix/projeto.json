@@ -1,0 +1,47 @@
+{
+  "formato": "distribuicao.projeto",
+  "versaoFormato": 1,
+  "id": "prj-fenix",
+  "nome": "Fênix",
+  "versao": "0.1.0",
+  "tipo": "pilar",
+  "descricao": "Organização, higiene, autoauditoria, recuperação e eliminação de redundâncias, sem nunca apagar originais.",
+  "autoria": {
+    "autores": [
+      "Sampietro",
+      "colaboradores do Hefestus"
+    ],
+    "licenca": "Apache-2.0"
+  },
+  "dependencias": [
+    {
+      "ref": "capacidade/hefestus/catalogo@^0.1.0",
+      "relacao": "depende_de",
+      "motivo": "conferir se o catálogo gravado está atualizado e achar versões sem uso"
+    },
+    {
+      "ref": "capacidade/hefestus/banco-peca@^0.1.0",
+      "relacao": "reutiliza",
+      "motivo": "validar as peças do banco da comunidade com as mesmas regras do CI"
+    },
+    {
+      "ref": "capacidade/fabrica/verificar-projeto@^0.1.0",
+      "relacao": "reutiliza",
+      "motivo": "auditar projetos com a mesma verificação da Fábrica"
+    }
+  ],
+  "capacidades": [
+    {
+      "id": "auditar",
+      "versao": "0.1.0",
+      "descricao": "Relatório de contratos, integridade, duplicatas, obsoletos, versões sem uso, portabilidade e autoria.",
+      "arquivo": "fenix.mjs"
+    },
+    {
+      "id": "arquivar-restaurar",
+      "versao": "0.1.0",
+      "descricao": "Tira arquivos do caminho sem apagar (hash e motivo registrados) e os devolve.",
+      "arquivo": "fenix.mjs"
+    }
+  ]
+}

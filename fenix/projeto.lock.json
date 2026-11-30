@@ -1,0 +1,25 @@
+{
+  "formato": "distribuicao.lock",
+  "versaoFormato": 1,
+  "projeto": "prj-fenix",
+  "dependencias": [
+    {
+      "ref": "capacidade/hefestus/catalogo@^0.1.0",
+      "chave": "capacidade/hefestus/catalogo@0.1.0",
+      "versao": "0.1.0",
+      "hash": "sha256:53971a74755baa1d088a9cd3e1fb62bea3ae079ad2e75bfc3bef5a5bf107a0dc"
+    },
+    {
+      "ref": "capacidade/hefestus/banco-peca@^0.1.0",
+      "chave": "capacidade/hefestus/banco-peca@0.1.0",
+      "versao": "0.1.0",
+      "hash": "sha256:21e8937d777a3b09987ae99e4ec749149bca29fedc526a4a75415b206374cee8"
+    },
+    {
+      "ref": "capacidade/fabrica/verificar-projeto@^0.1.0",
+      "chave": "capacidade/fabrica/verificar-projeto@0.1.0",
+      "versao": "0.1.0",
+      "hash": "sha256:108d26d0265d0dce8243ae78ed579a37a0951e39fb2298e216d85704c757f8f6"
+    }
+  ]
+}
