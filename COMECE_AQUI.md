@@ -135,7 +135,7 @@ O [AGENTS.md](AGENTS.md) ensina à IA o caminho: procurar antes de criar, usar o
 
 ## Editor visual
 
-Para desenhar com o mouse (Designer e Visual Script), instale uma vez:
+Só quer experimentar? Abra o [editor no navegador](https://budahrs.github.io/Projetos/), sem instalar nada. Para usar com os seus arquivos e a Fábrica, instale localmente:
 
 ```bash
 cd hefestus
